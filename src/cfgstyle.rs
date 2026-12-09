@@ -431,7 +431,8 @@ impl UserAssign<Map<String, Value>> for Style {
 
         match (field, value) {
             (StyleField::Color(color), value) => {
-                let value = parse_color(&value, palette).map_err(|e| AssignErr::value_err(field, e))?;
+                let value = parse_color(&value, palette)
+                    .map_err(|e| AssignErr::value_err(field, e))?;
                 match color {
                     ColorField::Fg => self.fg = Some(value),
                     ColorField::Bg => self.bg = Some(value),
