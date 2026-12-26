@@ -94,27 +94,21 @@ impl FrameParams {
     pub fn init() -> Self {
         Self::default() 
     }
-
-    pub fn screen_margin(mut self, screen_margin: MarginParams) -> Self {
-        self.screen_margin = screen_margin; self
+    pub fn screen_margin(mut self, margin: MarginParams) -> Self {
+        self.screen_margin = margin; self
     }
-
-    pub fn text_margin(mut self, screen_margin: MarginParams) -> Self {
-        self.text_margin = screen_margin; self
+    pub fn text_margin(mut self, margin: MarginParams) -> Self {
+        self.text_margin = margin; self
     }
-
     pub fn banner_style(mut self, style: impl Into<Style>) -> Self {
         self.banner = style.into(); self
     }
-
     pub fn footer_style(mut self, style: impl Into<Style>) -> Self {
         self.footer = style.into(); self
     }
-
     pub fn margin_style(mut self, style: impl Into<Style>) -> Self {
         self.margin = style.into(); self
     }
-
     pub fn border_style(mut self, style: Option<BorderParams>) -> Self {
         self.border = style; self
     }

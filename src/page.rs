@@ -6,7 +6,6 @@ use crate::{
     Style, 
     CursorView,
     PointView,
-    BuildView,
     PointMatrix,
     View,
     util,
@@ -113,9 +112,7 @@ impl<T: std::fmt::Display> PageParams<T> {
         self.source = text;
         self
     }
-}
-impl<T: std::fmt::Display> BuildView<Page<T>> for PageParams<T> {
-    fn build(self, rect: &Rect) -> Page<T> {
+    pub fn build(self, rect: &Rect) -> Page<T> {
         let (indexes, matrix) = print(
             rect.w().into(), 
             &self.styles, 

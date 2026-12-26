@@ -32,27 +32,12 @@ pub use crate::{
     dlg::{DialogParams, DialogType, Dialog},
     view::{AppView, Tab, TabText},
     page::{TextParams, Page, PageParams},
-    layout::{BuildView, View, resize_views, fill},
+    layout::{View, resize_views, fill},
     rect::{Pos, Dim, Rect},
     frame::{Frame, FrameParams, BorderParams, MarginParams},
     gemini::{GemTag, GemText, Status, StatusText},
-    cursor::{
-        Cursor, 
-        PointMatrix,
-        CursorVec,
-        Point,
-        PointView,
-        CursorView,
-    },
-    cfg::{
-        UserConfig,
-        UserAssign,
-        UserTable,
-        AssignResult,
-        AssignErr,
-        ValueResult,
-        ValueErr,
-    },
+    cursor::{Cursor, PointMatrix, CursorVec, Point, PointView, CursorView},
+    cfg::{UserConfig, UserAssign, UserTable, AssignResult, AssignErr, ValueResult, ValueErr},
 };
 
 

@@ -3,10 +3,6 @@
 use crate::{Rect, Page, Dialog};
 
 
-pub trait BuildView<T> where T: View {
-    fn build(self, _: &Rect) -> T;
-}
-
 pub trait View {
     fn resize(&mut self, _: &Rect) {}
     fn draw(&self, _: &mut dyn std::io::Write) -> std::io::Result<()> {Ok(())}

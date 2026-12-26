@@ -11,7 +11,6 @@ use crate::{
     Dialog,
     DialogParams,
     CursorVec,
-    BuildView,
     GemText,
     Page,
 };

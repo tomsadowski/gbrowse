@@ -9,7 +9,6 @@ use crate::{
     View,
     Rect,
     resize_views,
-    BuildView,
 };
 use std::fmt::Debug;
 use std::collections::HashMap;
@@ -104,9 +103,8 @@ impl<'a> DialogParams<'a> {
         self.dialog_type = DialogType::Select;
         self
     }
-}
-impl<'a> BuildView<Dialog> for DialogParams<'a> {
-    fn build(self, rect: &Rect) -> Dialog {
+
+    pub fn build(self, rect: &Rect) -> Dialog {
         let frame = self.frame.build_from_outer(rect);
         let mut rect = rect.clone();
         let mut views: Vec<_> = vec![];
