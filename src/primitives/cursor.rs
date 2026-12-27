@@ -339,3 +339,155 @@ impl<T> PointMatrix<T> {
         self.point.move_up(&self.data, delta)
     }
 }
+
+#[derive(Copy, Clone, Debug, Default)]
+pub struct CursorView {
+    pub head:   usize,  // data head
+    pub scroll: usize,  // start of displayable data
+    pub cursor: u16,    // on-screen cursor
+    pub size:   u16,    // width or height of rectangle
+}
+impl CursorView {
+    pub fn from_size(size: u16) -> Self {
+        Self { scroll: 0, head: 0, cursor: 0, size }
+    }
+    pub fn get_unit_view<T>(self, vec: &Vec<T>) -> Vec<&T> {
+        vec
+            .iter()
+            .skip(self.scroll)
+            .take(self.size.into())
+            .collect() 
+    }
+    pub fn get_weighted_view(self, vec: &[String]) -> Vec<(u16, &str)> {
+        let size = self.size;  
+        let mut text = vec.iter().skip(self.scroll);
+        let mut acc_size: u16 = 0;
+        let mut result = vec![];
+        while let Some(c) = text.next() && acc_size < size {
+            let width = u16::try_from(c.width()).ok().unwrap_or(0);
+            acc_size += width;
+            result.push((width, c.as_str()));
+        }
+        result
+    }
+    // assure cursor position fits in the new bounds
+    pub fn resize(&mut self, new_head: usize, new_size: u16) {
+        if new_size == self.size {
+            self.update(new_head);
+        } else if new_size < self.size {
+            self.size = new_size;
+            self.head = new_head;
+            // no scroll, cursor will be head as u16
+            if self.head <= self.size as usize {
+                self.scroll = 0;
+                self.cursor = self.head as u16;
+            // position must be lowered to fit within new bounds
+            } else if self.cursor > self.size.saturating_sub(1) {
+                self.scroll = self.head - (self.size.saturating_sub(1) as usize);
+                self.cursor = self.size.saturating_sub(1);
+            // cursor need not change
+            } else {
+                self.scroll = self.head.saturating_sub(self.cursor.into());
+            }
+        } else {
+            // no scroll, cursor will be head as u16
+            if new_head <= new_size as usize {
+                self.scroll = 0;
+                self.cursor = new_head as u16;
+                self.size = new_size;
+                self.head = new_head;
+            // ensure the distance between cursor and size does not increase
+            } else {
+                let delta = self.size - self.cursor;
+                self.cursor = new_size - delta;
+                self.scroll = new_head.saturating_sub(self.cursor.into());
+                self.size = new_size;
+                self.head = new_head;
+            }
+        }
+    }
+    pub fn update(&mut self, new_head: usize) -> bool {
+        // no move
+        if self.head == new_head {
+            false
+        // move forward
+        } else if self.head < new_head {
+            let delta = new_head - self.head;
+            let max_delta = self.size
+                .saturating_sub(1)
+                .saturating_sub(self.cursor);
+            // no scroll
+            if delta < max_delta as usize { 
+                self.cursor += delta as u16;
+                self.head = new_head;
+                false
+            // scroll forward
+            } else {
+                self.scroll += delta - max_delta as usize;
+                self.cursor += max_delta;
+                self.head = new_head;
+                true
+            }
+        // move backward
+        } else { 
+            let delta = self.head - new_head;
+            // no scroll
+            if delta <= self.cursor as usize {
+                self.cursor -= delta as u16;
+                self.head = new_head;
+                false
+            // scroll backward
+            } else { 
+                self.scroll = self.scroll.saturating_sub(
+                    delta - self.cursor as usize
+                );
+                self.cursor = (new_head - self.scroll) as u16;
+                self.head = new_head;
+                true
+            }
+        } 
+    }
+}
+
+#[derive(Copy, Clone, Debug, Default)]
+pub struct PointView {
+    pos: Pos,
+    x: CursorView,
+    y: CursorView,
+}
+impl From<&PointView> for Rect {
+    fn from(point_view: &PointView) -> Self {
+        Rect::from(point_view.dim()).with_pos(point_view.pos()) 
+    }
+}
+impl From<&Rect> for PointView {
+    fn from(rect: &Rect) -> Self {
+        Self {
+            x: CursorView::from_size(rect.w()),
+            y: CursorView::from_size(rect.h()),
+            pos: rect.pos(),
+        }
+    }
+}
+impl PointView {
+    pub fn get_x_view(&self) -> CursorView {self.x}
+    pub fn get_y_view(&self) -> CursorView {self.y}
+    pub fn dim(&self) -> Dim {Dim(self.x.size, self.y.size)}  
+    pub fn pos(&self) -> Pos {self.pos}
+    pub fn get_x_cursor(&self) -> u16 {self.pos.x() + self.x.cursor}
+    pub fn get_y_cursor(&self) -> u16 {self.pos.y() + self.y.cursor}
+    pub fn get_width(&self) -> u16 {self.x.size}
+    pub fn get_height(&self) -> u16 {self.y.size}
+    pub fn get_x_scroll(&self) -> usize {self.x.scroll}
+    pub fn get_y_scroll(&self) -> usize {self.y.scroll}
+    pub fn resize(&mut self, matrix: &PointMatrix<String>, rect: &Rect) {
+        self.pos = rect.pos();
+        self.y.resize(matrix.point.y.head, rect.h());
+        self.x.resize(matrix.get_weighted_x(), rect.w());
+    }
+    pub fn update(&mut self, matrix: &PointMatrix<String>) -> bool {
+        let y = self.y.update(matrix.point.y.head);
+        let x = self.x.update(matrix.get_weighted_x());
+        x || y
+    }
+}

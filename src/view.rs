@@ -8,6 +8,7 @@ mod color;
 use crate::primitives::{
     Rect, 
     PointMatrix,
+    PointView,
 };
 pub use color::Style;
 pub use frame::{
@@ -17,8 +18,6 @@ pub use frame::{
     Frame, 
 };
 pub use page::{
-    CursorView,
-    PointView, 
     TextParams, 
     PageParams, 
     Page, 
@@ -27,6 +26,7 @@ pub use dialog::{
     DialogType, 
     Dialog,
 };
+use crossterm::{QueueableCommand, cursor, style};
 
 
 pub trait View {
@@ -45,9 +45,16 @@ impl<T> View for PointMatrix<T> {
         self.data.get_max_height() 
     }
 }
+impl View for PointView {
+  fn draw(&self, w: &mut dyn std::io::Write) -> std::io::Result<()> {
+      w
+          .queue(cursor::MoveTo(self.get_x_cursor(), self.get_y_cursor()))?
+          .queue(cursor::Show)?;
+      Ok(())
+  }
+}
 impl View for Rect {
     fn draw(&self, w: &mut dyn std::io::Write) -> std::io::Result<()> {
-        use crossterm::{QueueableCommand, cursor, style};
         w
             .queue(cursor::MoveTo(self.x, self.y))?
             .queue(style::SetAttribute(style::Attribute::Reset))?;

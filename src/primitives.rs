@@ -11,7 +11,9 @@ pub use rect::{
 };
 pub use cursor::{
     Cursor, 
-    PointMatrix, 
     CursorVec, 
     Point,
+    PointMatrix, 
+    CursorView,
+    PointView,
 };
