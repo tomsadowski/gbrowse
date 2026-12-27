@@ -1,4 +1,4 @@
-// src/util.rs
+// src/primitives/util.rs
 
 use unicode_width::UnicodeWidthStr;
 use unicode_segmentation::UnicodeSegmentation;

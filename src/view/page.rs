@@ -1,11 +1,13 @@
 // src/view/page.rs
 
 use crate::{
-    Rect, 
-    Pos, 
-    Dim, 
-    PointMatrix, 
-    util,
+    primitives::{
+        Rect, 
+        Pos, 
+        Dim, 
+        PointMatrix, 
+        util,
+    },
     view::{
         Style, 
         View, 

@@ -1,6 +1,6 @@
 // src/gemini.rs
 
-use crate::util;
+use crate::app::util;
 
 
 #[derive(Debug, Clone)]

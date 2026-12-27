@@ -1,6 +1,14 @@
 // src/app_view.rs
 
 use crate::{
+    app::{
+        DialogBuilder,
+        GemText,
+    },
+    primitives::{
+        Rect,
+        CursorVec,
+    },
     view::{
         PageParams,
         FrameParams,
@@ -11,10 +19,6 @@ use crate::{
         Dialog,
         Page,
     },
-    Rect,
-    DialogBuilder,
-    CursorVec,
-    GemText,
 };
 use url::Url;
 use std::collections::HashMap;

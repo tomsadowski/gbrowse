@@ -1,7 +1,7 @@
 // src/config/user.rs
 
 use crate::{
-    util,
+    primitives::util,
     config::{
         KeyConfig, 
         StyleConfig,

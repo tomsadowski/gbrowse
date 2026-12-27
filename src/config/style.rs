@@ -1,10 +1,12 @@
 // src/config/style.rs
 
 use crate::{
-    TabText,
-    GemTag,
-    GemText,
-    util,
+    app::{
+        TabText,
+        GemTag,
+        GemText
+    },
+    primitives::util,
     config::{
         UserAssign, 
         UserTable,

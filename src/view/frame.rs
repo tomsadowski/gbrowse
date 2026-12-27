@@ -1,9 +1,11 @@
 // src/view/frame.rs
 
 use crate::{
-    Rect, 
-    Pos, 
-    util, 
+    primitives::{
+        Rect, 
+        Pos, 
+        util, 
+    },
     view::{
         Style, 
         View,

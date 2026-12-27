@@ -5,7 +5,7 @@ mod dialog;
 mod frame;
 mod color;
 
-use crate::{
+use crate::primitives::{
     Rect, 
     PointMatrix,
 };

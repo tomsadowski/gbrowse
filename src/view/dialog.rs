@@ -1,7 +1,7 @@
 // src/view/dialog.rs
 
 use crate::{
-    Rect,
+    primitives::Rect,
     config::{
         UserConfig
     }, 

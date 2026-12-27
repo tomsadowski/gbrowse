@@ -4,7 +4,6 @@ mod keys;
 mod style;
 mod user;
 
-use crate::util;
 pub use keys::KeyConfig;
 pub use user::{
     UserConfig, 

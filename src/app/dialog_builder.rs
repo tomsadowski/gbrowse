@@ -1,7 +1,7 @@
 // src/dialog_builder.rs
 
 use crate::{
-    Rect,
+    primitives::Rect,
     config::UserConfig, 
     view::{
         View,

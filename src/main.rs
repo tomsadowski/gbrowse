@@ -7,26 +7,10 @@
 //#![allow(unused_must_use)]
 
 mod config;
-mod cursor;
-mod appview;
-mod rect;
+mod primitives;
 mod view;
-mod network;
-mod gemini;
 mod app;
-mod action;
-mod util;
-mod dialog_builder;
 
-pub use crate::{
-    network::{Request},
-    action::{Action},
-    dialog_builder::DialogBuilder,
-    appview::{AppView, Tab, TabText},
-    rect::{Pos, Dim, Rect},
-    gemini::{GemTag, GemText, Status, StatusText},
-    cursor::{Cursor, PointMatrix, CursorVec, Point},
-};
 
 
 fn main() -> std::io::Result<()> {
@@ -45,8 +29,8 @@ fn main() -> std::io::Result<()> {
     let mut app = {
         let args = std::env::args().collect::<Vec<String>>();
         let init = match args.get(1) {
-            None => util::INIT_FILE.into(),
-            Some(init) => util::get_init_file(init),
+            None => primitives::util::INIT_FILE.into(),
+            Some(init) => primitives::util::get_init_file(init),
         };
         let (w, h) = terminal::size()?;
         app::App::init(init, w, h)

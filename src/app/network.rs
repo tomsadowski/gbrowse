@@ -1,6 +1,9 @@
 // src/network.rs
 
-use std::{sync::mpsc, thread};
+use std::{
+    sync::mpsc, 
+    thread,
+};
 
 
 pub struct Request {

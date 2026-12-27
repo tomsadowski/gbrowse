@@ -1,7 +1,7 @@
 // src/config/keys.rs
 
 use crate::{
-    Action,
+    app::Action,
     config::{
         UserAssign,
         AssignResult,

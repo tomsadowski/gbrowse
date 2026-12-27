@@ -1,19 +1,24 @@
 // src/app.rs
 
+mod action;
+mod dialog_builder;
+mod app_view;
+mod network;
+mod gemini;
+pub use crate::app::{
+    network::{Request},
+    action::{Action},
+    dialog_builder::DialogBuilder,
+    app_view::{AppView, Tab, TabText},
+    gemini::{GemTag, GemText, Status, StatusText},
+};
+
 use crate::{
-    util,
-    gemini, 
-    Status,
-    TabText,
-    Dim,
-    AppView,
-    GemText,
-    DialogBuilder,
-    Request,
-    Action,
-    Rect, 
-    GemTag, 
-    StatusText,
+    primitives::{
+        Dim,
+        Rect, 
+        util,
+    },
     view::{
         PageParams,
         Dialog,
