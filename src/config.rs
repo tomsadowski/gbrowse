@@ -7,7 +7,15 @@ mod user;
 pub use keys::KeyConfig;
 pub use user::{
     UserConfig, 
-    UserConfigField
+    UserConfigField,
+    DATA_PATH,
+    SAVE_FILE,
+    INIT_FILE,
+    STYLES_PATH,
+    KEYS_PATH,
+    get_init_file,
+    get_keys_file_path,
+    get_styles_file_path,
 };
 pub use style::{
     StyleConfig, 

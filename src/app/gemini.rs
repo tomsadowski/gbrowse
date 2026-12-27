@@ -1,7 +1,13 @@
 // src/gemini.rs
 
-use crate::app::util;
+use crate::primitives::util;
 
+
+pub const GEMINI_MIME: &str = "text/gemini";
+
+pub fn parse_mimetype(text_str: &str) -> Option<&str> {
+    text_str.split(";").next()
+}
 
 #[derive(Debug, Clone)]
 pub enum Status {

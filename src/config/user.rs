@@ -15,6 +15,25 @@ use crate::{
 };
 
 
+pub const DATA_PATH: &str = "gdata";
+pub const SAVE_FILE: &str = "gdata/urls";
+pub const INIT_FILE: &str = "gdata/init";
+pub const STYLES_PATH: &str = "gdata/styles";
+pub const KEYS_PATH: &str = "gdata/keys";
+
+pub fn get_init_file(f: &str) -> String {
+    format!("{DATA_PATH}/{f}")
+}
+
+pub fn get_keys_file_path(f: &str) -> String {
+    format!("{KEYS_PATH}/{f}")
+}
+
+pub fn get_styles_file_path(f: &str) -> String {
+    format!("{STYLES_PATH}/{f}")
+}
+
+
 #[derive(Debug)]
 pub enum UserConfigField {
     InitUrl, 
@@ -60,14 +79,14 @@ pub struct UserConfig {
 } 
 impl Default for UserConfig {
     fn default() -> Self {
-        let urls: Vec<String> = match std::fs::read_to_string(&util::SAVE_FILE) {
+        let urls: Vec<String> = match std::fs::read_to_string(&SAVE_FILE) {
             Ok(s)  => s.lines().map(|s| String::from(s)).collect(),
             Err(_) => vec![],
         };
         Self {
             timeout:        10,
             init_url:       "gemini://geminiprotocol.net/".into(),
-            save_file:      util::SAVE_FILE.into(),
+            save_file:      SAVE_FILE.into(),
             style:          StyleConfig::default(),
             keys:           KeyConfig::default(),
             urls,
@@ -85,7 +104,7 @@ impl UserAssign<()> for UserConfig {
                 self.init_url = value.into();
             }
             (UserConfigField::SaveFile, Value::String(value)) => {
-                self.save_file = format!("{}/{value}", util::DATA_PATH);
+                self.save_file = format!("{}/{value}", DATA_PATH);
             }
             (UserConfigField::Timeout, Value::Integer(value)) => {
                 self.timeout = u64::try_from(value)
@@ -119,7 +138,7 @@ impl UserAssign<()> for UserConfig {
 }
 impl UserConfig {
     pub fn set_style_file(&mut self, filename: &str) -> AssignResult {
-        let string = &std::fs::read_to_string(util::get_styles_file_path(&filename))
+        let string = &std::fs::read_to_string(get_styles_file_path(&filename))
             .map_err(|e| AssignErr::value_err(
                 UserConfigField::Style, ValueErr::Message(e.to_string())
             ))?;
@@ -139,7 +158,7 @@ impl UserConfig {
     }
 
     pub fn set_keys_file(&mut self, filename: &str) -> AssignResult {
-        let string = &std::fs::read_to_string(util::get_keys_file_path(&filename))
+        let string = &std::fs::read_to_string(get_keys_file_path(&filename))
             .map_err(|e| AssignErr::value_err(
                 UserConfigField::Keys, ValueErr::Message(e.to_string())
             ))?;

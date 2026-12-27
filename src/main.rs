@@ -29,8 +29,8 @@ fn main() -> std::io::Result<()> {
     let mut app = {
         let args = std::env::args().collect::<Vec<String>>();
         let init = match args.get(1) {
-            None => primitives::util::INIT_FILE.into(),
-            Some(init) => primitives::util::get_init_file(init),
+            None => crate::config::INIT_FILE.into(),
+            Some(init) => crate::config::get_init_file(init),
         };
         let (w, h) = terminal::size()?;
         app::App::init(init, w, h)

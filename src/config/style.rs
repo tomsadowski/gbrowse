@@ -23,7 +23,10 @@ use crate::{
         Style,
     },
 };
-use toml::{Value, map::Map};
+use toml::{
+    Value, 
+    map::Map,
+};
 use crossterm::style::Color;
 
 

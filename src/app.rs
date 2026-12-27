@@ -10,7 +10,7 @@ pub use crate::app::{
     action::{Action},
     dialog_builder::DialogBuilder,
     app_view::{AppView, Tab, TabText},
-    gemini::{GemTag, GemText, Status, StatusText},
+    gemini::{GemTag, GemText, Status, StatusText, GEMINI_MIME, parse_mimetype},
 };
 
 use crate::{
@@ -174,7 +174,7 @@ impl App {
                     self.ack_dlg(&text);
                 }
                 _ => {
-                    if let Some(util::GEMINI_MIME) = util::parse_mimetype(&text) {
+                    if let Some(GEMINI_MIME) = parse_mimetype(&text) {
                         self.view.tab(
                             &url, 
                             PageParams::new()
@@ -385,7 +385,7 @@ impl App {
                         util::MANUAL => {
                             self.ack_dlg("Manual pending.".into());
                         }
-                        util::CHANGE_KEYS => match util::get_entries(util::KEYS_PATH) {
+                        util::CHANGE_KEYS => match util::get_entries(crate::config::KEYS_PATH) {
                             Ok(entry) => self.select_dlg(
                                 Task::ChangeKeys, 
                                 "Choose keys", 
@@ -393,7 +393,7 @@ impl App {
                             ),
                             Err(e) => self.ack_dlg(&e),
                         }
-                        util::CHANGE_STYLE => match util::get_entries(util::STYLES_PATH) {
+                        util::CHANGE_STYLE => match util::get_entries(crate::config::STYLES_PATH) {
                             Ok(entry) => self.select_dlg(
                                 Task::ChangeStyle, "Choose style", entry
                             ),
