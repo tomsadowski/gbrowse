@@ -102,18 +102,3 @@ impl Rect {
         std::ops::Range { start: self.y, end: self.y_end() }
     }
 }
-impl crate::View for Rect {
-    fn draw(&self, w: &mut dyn std::io::Write) -> std::io::Result<()> {
-        use crossterm::{QueueableCommand, cursor, style};
-        w
-            .queue(cursor::MoveTo(self.x, self.y))?
-            .queue(style::SetAttribute(style::Attribute::Reset))?;
-        for y in self.y_range() {
-            w.queue(cursor::MoveTo(self.x, y))?;
-            for _ in self.x_range() {
-                w.queue(style::Print(' '))?;
-            }
-        }
-        Ok(())
-    }
-}

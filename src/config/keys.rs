@@ -1,13 +1,17 @@
-// src/cfgkeys.rs
+// src/config/keys.rs
 
 use crate::{
-    UserAssign,
     Action,
-    DialogType,
-    AssignResult,
-    AssignErr,
-    ValueResult,
-    ValueErr,
+    config::{
+        UserAssign,
+        AssignResult,
+        AssignErr,
+        ValueResult,
+        ValueErr,
+    },
+    view::{
+        DialogType,
+    },
 };
 use crossterm::event::KeyCode;
 

@@ -1,25 +1,30 @@
 // src/app.rs
 
 use crate::{
+    util,
     gemini, 
     Status,
-    Dialog,
-    util,
     TabText,
     Dim,
-    UserConfig, 
-    View,
     AppView,
     GemText,
-    DialogType,
-    DialogParams,
-    UserTable,
+    DialogBuilder,
     Request,
     Action,
     Rect, 
-    PageParams,
     GemTag, 
     StatusText,
+    view::{
+        PageParams,
+        Dialog,
+        DialogType,
+        View,
+    },
+    config::{
+        ValueErr,
+        UserTable,
+        UserConfig,
+    }, 
 };
 
 
@@ -58,7 +63,6 @@ pub struct App {
 } 
 impl App {
     pub fn init(path: String, w: u16, h: u16) -> Self {
-        use crate::ValueErr;
         let config_str = std::fs::read_to_string(path).unwrap_or_default();
         let (config, config_result) = UserConfig::from_str(&config_str, &());
         let view = AppView::new(
@@ -122,27 +126,27 @@ impl App {
     }
 
     fn flash(&mut self, prompt: &str) {
-        self.view.flash(DialogParams::from(&self.config).prompt(&prompt));
+        self.view.flash(DialogBuilder::from(&self.config).prompt(&prompt));
     }
 
     fn ack_dlg(&mut self, prompt: &str) {
         self.focus = Focus::Dlg(Task::Default);
-        self.view.dialog(DialogParams::from(&self.config).prompt(&prompt).ack());
+        self.view.dialog(DialogBuilder::from(&self.config).prompt(&prompt).ack());
     }
 
     fn ask_dlg(&mut self, task: Task, prompt: &str) {
         self.focus = Focus::Dlg(task);
-        self.view.dialog(DialogParams::from(&self.config).prompt(&prompt).ask());
+        self.view.dialog(DialogBuilder::from(&self.config).prompt(&prompt).ask());
     }
 
     fn edit_dlg(&mut self, task: Task, prompt: &str, text: &str) {
         self.focus = Focus::Dlg(task);
-        self.view.dialog(DialogParams::from(&self.config).prompt(&prompt).edit(text));
+        self.view.dialog(DialogBuilder::from(&self.config).prompt(&prompt).edit(text));
     }
 
     fn select_dlg(&mut self, task: Task, prompt: &str, options: Vec<String>) {
         self.focus = Focus::Dlg(task);
-        self.view.dialog(DialogParams::from(&self.config).prompt(&prompt).select(options));
+        self.view.dialog(DialogBuilder::from(&self.config).prompt(&prompt).select(options));
     }
 
     fn join_gemdoc(&mut self, url: url::Url, response: String, content: String) {

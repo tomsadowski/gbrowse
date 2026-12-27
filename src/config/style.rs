@@ -1,21 +1,25 @@
-// src/cfgstyle.rs
+// src/config/style.rs
 
 use crate::{
-    UserAssign, 
-    UserTable,
-    AssignResult,
-    AssignErr,
-    ValueResult,
-    ValueErr,
-    MarginParams,
-    BorderParams,
-    TextParams,
     TabText,
     GemTag,
     GemText,
-    FrameParams,
-    Style,
     util,
+    config::{
+        UserAssign, 
+        UserTable,
+        AssignResult,
+        AssignErr,
+        ValueResult,
+        ValueErr,
+    },
+    view::{
+        MarginParams,
+        BorderParams,
+        TextParams,
+        FrameParams,
+        Style,
+    },
 };
 use toml::{Value, map::Map};
 use crossterm::style::Color;

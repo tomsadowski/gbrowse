@@ -1,6 +1,16 @@
-// src/color.rs
+// src/view/color.rs
 
-use crossterm::style::Color;
+
+use crate::Rect;
+use crossterm::{
+    style::{
+        Color,
+        ContentStyle,
+        Attributes,
+        Attribute,
+        SetStyle,
+    },
+};
 
 
 #[derive(Copy, Clone, Debug, Default)]
@@ -12,18 +22,18 @@ pub struct Style {
 }
 impl crossterm::Command for Style {
     fn write_ansi(&self, f: &mut impl std::fmt::Write) -> std::fmt::Result {
-        let mut contentstyle = crossterm::style::ContentStyle::new();
+        let mut contentstyle = ContentStyle::new();
         contentstyle.foreground_color = self.fg;
         contentstyle.background_color = self.bg;
-        let mut attributes = crossterm::style::Attributes::none();
+        let mut attributes = Attributes::none();
         if self.bold {
-            attributes.set(crossterm::style::Attribute::Bold);
+            attributes.set(Attribute::Bold);
         }
         if self.underline {
-            attributes.set(crossterm::style::Attribute::Underlined);
+            attributes.set(Attribute::Underlined);
         }
         contentstyle.attributes = attributes;
-        crossterm::style::SetStyle(contentstyle).write_ansi(f)?;
+        SetStyle(contentstyle).write_ansi(f)?;
         Ok(())
     }
 }

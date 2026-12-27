@@ -1,10 +1,25 @@
-// src/frame.rs
+// src/view/frame.rs
 
-use crate::{Rect, Pos, Style, util, View};
+use crate::{
+    Rect, 
+    Pos, 
+    util, 
+    view::{
+        Style, 
+        View,
+    },
+};
 use crossterm::{
     QueueableCommand, 
-    cursor::{self, MoveTo}, 
-    style::{Print, SetAttribute, Attribute},
+    cursor::{
+        self, 
+        MoveTo
+    }, 
+    style::{
+        Print, 
+        SetAttribute, 
+        Attribute
+    },
 };
 use std::collections::HashMap;
 use std::fmt::Debug;
@@ -26,7 +41,6 @@ impl MarginParams {
             west: m,
         }
     }
-
     pub fn get_from_inner(&self, rect: &Rect) -> Rect {
         rect
             .shift_west(self.west as i16)
@@ -34,7 +48,6 @@ impl MarginParams {
             .shift_north(self.north as i16)
             .shift_south(self.south as i16)
     }
-
     pub fn get_from_outer(&self, rect: &Rect) -> Rect {
         rect
             .shift_west(self.west as i16 * -1)

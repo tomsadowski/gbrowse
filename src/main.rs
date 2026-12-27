@@ -6,38 +6,26 @@
 #![allow(unused_variables)]
 //#![allow(unused_must_use)]
 
-mod cfg;
-mod cfgkeys;
-mod cfgstyle;
+mod config;
 mod cursor;
-mod view;
-mod dlg;
-mod color;
+mod appview;
 mod rect;
-mod frame;
-mod page;
+mod view;
 mod network;
 mod gemini;
 mod app;
 mod action;
-mod layout;
 mod util;
+mod dialog_builder;
 
 pub use crate::{
-    cfgkeys::{KeyConfig},
-    cfgstyle::{StyleConfig},
     network::{Request},
     action::{Action},
-    color::{Style},
-    dlg::{DialogParams, DialogType, Dialog},
-    view::{AppView, Tab, TabText},
-    page::{TextParams, Page, PageParams},
-    layout::{View, resize_views, fill},
+    dialog_builder::DialogBuilder,
+    appview::{AppView, Tab, TabText},
     rect::{Pos, Dim, Rect},
-    frame::{Frame, FrameParams, BorderParams, MarginParams},
     gemini::{GemTag, GemText, Status, StatusText},
-    cursor::{Cursor, PointMatrix, CursorVec, Point, PointView, CursorView},
-    cfg::{UserConfig, UserAssign, UserTable, AssignResult, AssignErr, ValueResult, ValueErr},
+    cursor::{Cursor, PointMatrix, CursorVec, Point},
 };
 
 

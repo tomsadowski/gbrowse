@@ -1,5 +1,6 @@
 // src/action.rs
 
+use crate::view::Page;
 
 #[derive(Copy, Clone, Debug)]
 pub enum Action {
@@ -61,7 +62,7 @@ impl std::str::FromStr for Action {
 }
 
 impl Action {
-    pub fn update<T: std::fmt::Display>(&self, page: &mut crate::Page<T>) {
+    pub fn update<T: std::fmt::Display>(&self, page: &mut Page<T>) {
         match self {
             Action::PageDown  => {page.move_down(page.point_view.get_height() as usize);}
             Action::PageUp    => {page.move_up(page.point_view.get_height() as usize);}
@@ -75,7 +76,7 @@ impl Action {
         }
     }
 
-    pub fn update_edit<T: std::fmt::Display>(&self, page: &mut crate::Page<T>) {
+    pub fn update_edit<T: std::fmt::Display>(&self, page: &mut Page<T>) {
         match self {
             Action::PageDown  => {page.move_left(15);}
             Action::PageUp    => {page.move_right(15);}
