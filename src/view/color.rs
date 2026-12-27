@@ -1,6 +1,5 @@
 // src/view/color.rs
 
-
 use crate::primitives::Rect;
 use crossterm::{
     style::{

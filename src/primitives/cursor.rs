@@ -1,6 +1,10 @@
 // src/cursor.rs
 
-use crate::primitives::{Rect, Pos, Dim};
+use crate::primitives::{
+    Rect, 
+    Pos, 
+    Dim,
+};
 use unicode_segmentation::UnicodeSegmentation;
 use unicode_width::{
     UnicodeWidthStr, 

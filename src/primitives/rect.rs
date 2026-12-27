@@ -15,7 +15,6 @@ impl Pos {
     pub fn y(&self) -> u16 { self.1 }
 }
 
-
 #[derive(Copy, Debug, Clone, Default)]
 pub struct Rect {
     pub x: u16,

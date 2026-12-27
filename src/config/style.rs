@@ -281,7 +281,6 @@ impl StyleConfig {
             .margin_style(&self.general)
             .border_style(self.border)
     }
-
     pub fn get_dialog_frame_params(&self) -> FrameParams {
         FrameParams::init()
             .screen_margin(self.dialog_screen_margin)
@@ -289,18 +288,15 @@ impl StyleConfig {
             .margin_style(&self.dialog_body)
             .border_style(Some(self.dialog_border))
     }
-
     pub fn get_tab_text_params(&self, text: &TabText) -> TextParams {
         match text {
             TabText::Gemini(gemtext) => self.get_gem_text_params(gemtext),
             _ => TextParams::default(),
         }
     }
-
     pub fn get_gem_text_params(&self, text: &GemText) -> TextParams {
         self.get_gem_tag_params(&text.tag)
     }
-
     pub fn get_gem_tag_params(&self, tag: &GemTag) -> TextParams {
         match tag {
             GemTag::HeadingOne   => self.heading1.into(),
@@ -316,13 +312,11 @@ impl StyleConfig {
 }
 impl UserAssign<()> for StyleConfig {
     type Field = StyleConfigField;
-
     fn load_context(&mut self, table: &mut toml::Table) {
         if let Some(Value::Table(palette)) = table.remove("palette") {
             self.palette = palette;
         }
     }
-
     fn assign(&mut self, field: &Self::Field, value: Value, _: &()) -> AssignResult {
         match (field, value) {
             (StyleConfigField::Border(border), Value::Table(value)) => {
@@ -437,7 +431,6 @@ impl UserAssign<Map<String, Value>> for Style {
     fn assign(
         &mut self, field: &Self::Field, value: Value, palette: &Map<String, Value>
     ) -> AssignResult {
-
         match (field, value) {
             (StyleField::Color(color), value) => {
                 let value = parse_color(&value, palette)

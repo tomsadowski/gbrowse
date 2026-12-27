@@ -26,7 +26,11 @@ pub use dialog::{
     DialogType, 
     Dialog,
 };
-use crossterm::{QueueableCommand, cursor, style};
+use crossterm::{
+    QueueableCommand, 
+    cursor, 
+    style,
+};
 
 
 pub trait View {

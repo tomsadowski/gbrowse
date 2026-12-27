@@ -1,4 +1,4 @@
-// src/app_view.rs
+// src/app/app_view.rs
 
 use crate::{
     app::{

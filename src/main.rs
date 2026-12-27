@@ -1,16 +1,15 @@
 // src/main.rs
 
-#![allow(unused_imports)]
 #![allow(dead_code)]
-//#![allow(unused_mut)]
+#![allow(unused_imports)]
 #![allow(unused_variables)]
+//#![allow(unused_mut)]
 //#![allow(unused_must_use)]
 
 mod config;
 mod primitives;
 mod view;
 mod app;
-
 
 
 fn main() -> std::io::Result<()> {

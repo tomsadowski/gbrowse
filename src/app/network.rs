@@ -1,8 +1,17 @@
 // src/network.rs
 
 use std::{
-    sync::mpsc, 
     thread,
+    sync::mpsc, 
+    time::Duration, 
+    io::{
+        Write, 
+        Read,
+    },
+    net::{
+        TcpStream, 
+        ToSocketAddrs,
+    },
 };
 
 
@@ -26,11 +35,6 @@ impl Request {
 
 // returns response and content
 pub fn get_data(url: &url::Url, timeout: u64) -> Result<(String, String), String> {
-    use std::{
-        time::Duration, 
-        io::{Write, Read},
-        net::{TcpStream, ToSocketAddrs},
-    };
     let host = url.host_str().unwrap_or("");
     let urlf = format!("{}:1965", host);
     // get connector

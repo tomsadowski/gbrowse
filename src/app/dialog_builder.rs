@@ -1,4 +1,4 @@
-// src/dialog_builder.rs
+// src/app/dialog_builder.rs
 
 use crate::{
     primitives::Rect,

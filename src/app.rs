@@ -6,13 +6,23 @@ mod app_view;
 mod network;
 mod gemini;
 pub use crate::app::{
-    network::{Request},
-    action::{Action},
+    network::Request,
+    action::Action,
     dialog_builder::DialogBuilder,
-    app_view::{AppView, Tab, TabText},
-    gemini::{GemTag, GemText, Status, StatusText, GEMINI_MIME, parse_mimetype},
+    app_view::{
+        AppView, 
+        Tab, 
+        TabText,
+    },
+    gemini::{
+        GemTag, 
+        GemText, 
+        Status, 
+        StatusText, 
+        GEMINI_MIME, 
+        parse_mimetype,
+    },
 };
-
 use crate::{
     primitives::{
         Dim,
@@ -31,7 +41,18 @@ use crate::{
         UserConfig,
     }, 
 };
-
+use crossterm::{
+    QueueableCommand, 
+    cursor, 
+    terminal,
+    event::{
+        Event, 
+        KeyEvent, 
+        KeyEventKind, 
+        KeyModifiers, 
+        KeyCode,
+    },
+};
 
 pub const MANUAL: &str = "User manual";
 pub const CHANGE_KEYS: &str = "Change keys";
@@ -65,7 +86,8 @@ pub enum Msg {
 }
 
 pub enum Focus {
-    Tab, Dlg(Task),
+    Tab, 
+    Dialog(Task),
 }
 
 pub struct App {
@@ -146,22 +168,22 @@ impl App {
     }
 
     fn ack_dlg(&mut self, prompt: &str) {
-        self.focus = Focus::Dlg(Task::Default);
+        self.focus = Focus::Dialog(Task::Default);
         self.view.dialog(DialogBuilder::from(&self.config).prompt(&prompt).ack());
     }
 
     fn ask_dlg(&mut self, task: Task, prompt: &str) {
-        self.focus = Focus::Dlg(task);
+        self.focus = Focus::Dialog(task);
         self.view.dialog(DialogBuilder::from(&self.config).prompt(&prompt).ask());
     }
 
     fn edit_dlg(&mut self, task: Task, prompt: &str, text: &str) {
-        self.focus = Focus::Dlg(task);
+        self.focus = Focus::Dialog(task);
         self.view.dialog(DialogBuilder::from(&self.config).prompt(&prompt).edit(text));
     }
 
     fn select_dlg(&mut self, task: Task, prompt: &str, options: Vec<String>) {
-        self.focus = Focus::Dlg(task);
+        self.focus = Focus::Dialog(task);
         self.view.dialog(DialogBuilder::from(&self.config).prompt(&prompt).select(options));
     }
 
@@ -361,7 +383,7 @@ impl App {
             }
         } else 
         if let Msg::Action(action) = message
-        && let Focus::Dlg(task) = &mut self.focus
+        && let Focus::Dialog(task) = &mut self.focus
         && let Some(Dialog {body: Some(body), dlg_type, ..}) = &mut self.view.dialog {
             match (task, action, dlg_type) {
                 (Task::NewTab, Action::Select, DialogType::Select) => {
@@ -506,7 +528,6 @@ impl App {
     }
 
     pub fn get_update(&self, event: crossterm::event::Event) -> Option<Msg> {
-        use crossterm::event::{Event, KeyEvent, KeyEventKind, KeyModifiers, KeyCode};
         match event {
             Event::Resize(w, h) => {
                 Some(Msg::Resize(w, h))
@@ -531,7 +552,6 @@ impl App {
     }
 
     pub fn draw(&self, w: &mut impl std::io::Write) -> std::io::Result<()> {
-        use crossterm::{QueueableCommand, cursor, terminal};
         w.queue(cursor::Hide)?;
         if self.clear {
             w.queue(terminal::Clear(terminal::ClearType::All))?;
