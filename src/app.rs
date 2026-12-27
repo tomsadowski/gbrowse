@@ -33,6 +33,17 @@ use crate::{
 };
 
 
+pub const MANUAL: &str = "User manual";
+pub const CHANGE_KEYS: &str = "Change keys";
+pub const CHANGE_STYLE: &str = "Change style";
+pub const VIEW_SETTINGS: &str = "View settings";
+pub const MENU: [&str; 4] = [
+    MANUAL, 
+    CHANGE_KEYS, 
+    CHANGE_STYLE,
+    VIEW_SETTINGS, 
+];
+
 #[derive(Debug)]
 pub enum Task {
     Default, 
@@ -342,7 +353,7 @@ impl App {
                 Action::Menu => self.select_dlg(
                     Task::Menu, 
                     "Choose: ",
-                    util::MENU.iter().map(|s| s.to_string()).collect(),
+                    MENU.iter().map(|s| s.to_string()).collect(),
                 ),
                 Action::NewTab => self.edit_dlg(Task::NewTab, "enter path: ", ""),
                 Action::DelTab => self.ask_dlg(Task::DelTab, "Delete current tab?"),
@@ -381,11 +392,11 @@ impl App {
                     }
                 }
                 (Task::Menu, Action::Select, DialogType::Select) => {
-                    match util::MENU[body.get_index()] {
-                        util::MANUAL => {
+                    match MENU[body.get_index()] {
+                        MANUAL => {
                             self.ack_dlg("Manual pending.".into());
                         }
-                        util::CHANGE_KEYS => match util::get_entries(crate::config::KEYS_PATH) {
+                        CHANGE_KEYS => match util::get_entries(crate::config::KEYS_PATH) {
                             Ok(entry) => self.select_dlg(
                                 Task::ChangeKeys, 
                                 "Choose keys", 
@@ -393,13 +404,13 @@ impl App {
                             ),
                             Err(e) => self.ack_dlg(&e),
                         }
-                        util::CHANGE_STYLE => match util::get_entries(crate::config::STYLES_PATH) {
+                        CHANGE_STYLE => match util::get_entries(crate::config::STYLES_PATH) {
                             Ok(entry) => self.select_dlg(
                                 Task::ChangeStyle, "Choose style", entry
                             ),
                             Err(e) => self.ack_dlg(&e),
                         }
-                        util::VIEW_SETTINGS => {
+                        VIEW_SETTINGS => {
                             let text = format!("{:#?}", self.config)
                                 .lines()
                                 .map(|str| str.into())

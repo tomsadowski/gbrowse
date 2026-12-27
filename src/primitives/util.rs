@@ -39,18 +39,6 @@ pub const CLOSE_INT: char = '\u{2321}';
 pub const OPEN_L: char = '\u{2308}';
 pub const CLOSE_L: char = '\u{230B}';
 
-pub const MANUAL: &str = "User manual";
-pub const CHANGE_KEYS: &str = "Change keys";
-pub const CHANGE_STYLE: &str = "Change style";
-pub const VIEW_SETTINGS: &str = "View settings";
-pub const MENU: [&str; 4] = [
-    MANUAL, 
-    CHANGE_KEYS, 
-    CHANGE_STYLE,
-    VIEW_SETTINGS, 
-];
-
-
 pub fn split_whitespace_once(line: &str) -> Option<(&str, &str)> {
     line.find('\u{0009}').or(line.find(' '))
         .map(|i| (line[..i].trim(), line[i..].trim()))
