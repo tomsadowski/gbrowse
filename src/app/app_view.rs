@@ -4,6 +4,7 @@ use crate::{
     app::{
         DialogBuilder,
         GemText,
+        GopherText,
     },
     primitives::{
         Rect,
@@ -166,7 +167,7 @@ impl AppView {
 
 pub enum TabText {
     Gemini(GemText),
-    Gopher(String),
+    Gopher(GopherText),
 }
 impl std::fmt::Display for TabText {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {
@@ -189,14 +190,12 @@ impl View for CursorVec<Tab> {
             u16::MAX
         }
     }
-
     fn draw(&self, writer: &mut dyn std::io::Write) -> std::io::Result<()> {
         if let Some(view) = self.get() {
             view.page.draw(writer)?;
         }
         Ok(())
     }
-
     fn resize(&mut self, rect: &Rect) {
         for tab in self.data.iter_mut() {
             tab.page.resize(rect);

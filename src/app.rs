@@ -5,6 +5,7 @@ mod dialog_builder;
 mod app_view;
 mod network;
 mod gemini;
+mod gopher;
 pub use crate::app::{
     network::Request,
     action::Action,
@@ -13,6 +14,10 @@ pub use crate::app::{
         AppView, 
         Tab, 
         TabText,
+    },
+    gopher::{
+        GopherTag,
+        GopherText,
     },
     gemini::{
         GemTag, 
@@ -354,7 +359,10 @@ impl App {
                             let msg = format!("You've selected {tag:?}");
                             self.ack_dlg(&msg);
                         }
-                        _ => self.ack_dlg(&format!("You've selected nothing")),
+                        TabText::Gopher(GopherText {tag, ..}) => {
+                            let msg = format!("You've selected {tag:?}");
+                            self.ack_dlg(&msg);
+                        }
                     }
                 }
                 Action::Unicode => {
