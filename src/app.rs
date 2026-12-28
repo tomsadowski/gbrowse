@@ -3,60 +3,17 @@
 mod action;
 mod dialog_builder;
 mod app_view;
-pub use crate::app::{
-    action::Action,
-    dialog_builder::DialogBuilder,
-    app_view::{
-        AppView, 
-        Tab, 
-        TabText,
-    },
-};
-use crate::{
-    network::{
-        Request,
-        GopherTag,
-        GopherText,
-        GemTag, 
-        GemText, 
-        parse_gemini_doc,
-        parse_gopher_doc,
-        Status, 
-        StatusText, 
-        GEMINI_MIME, 
-        parse_mimetype,
-        get_gemini,
-        get_gopher,
-    },
-    primitives::{
-        Dim,
-        Rect, 
-        util,
-    },
-    view::{
-        PageParams,
-        Dialog,
-        DialogType,
-        View,
-    },
-    config::{
-        ValueErr,
-        UserTable,
-        UserConfig,
-    }, 
-};
-use crossterm::{
-    QueueableCommand, 
-    cursor, 
-    terminal,
-    event::{
-        Event, 
-        KeyEvent, 
-        KeyEventKind, 
-        KeyModifiers, 
-        KeyCode,
-    },
-};
+pub use crate::app::action::Action;
+pub use crate::app::dialog_builder::DialogBuilder;
+pub use crate::app::app_view::{AppView, Tab, TabText};
+
+
+use crate::network::*;
+use crate::primitives::*;
+use crate::view::*;
+use crate::config::*;
+use crossterm::{QueueableCommand, cursor, terminal};
+use crossterm::event::{Event, KeyEvent, KeyEventKind, KeyModifiers, KeyCode};
 
 pub const MANUAL: &str = "User manual";
 pub const CHANGE_KEYS: &str = "Change keys";

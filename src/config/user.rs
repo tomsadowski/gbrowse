@@ -1,18 +1,7 @@
 // src/config/user.rs
 
-use crate::{
-    primitives::util,
-    config::{
-        KeyConfig, 
-        StyleConfig,
-        UserAssign, 
-        UserTable, 
-        AssignResult, 
-        AssignErr, 
-        ValueResult, 
-        ValueErr,
-    }
-};
+use crate::primitives::util;
+use crate::config::*;
 
 
 pub const DATA_PATH: &str = "gdata";

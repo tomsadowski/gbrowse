@@ -1,40 +1,13 @@
 // src/view/page.rs
 
-use crate::{
-    primitives::{
-        Rect, 
-        Pos, 
-        Dim, 
-        PointMatrix, 
-        CursorView,
-        PointView,
-        util,
-    },
-    view::{
-        Style, 
-        View, 
-    },
-};
+use crate::primitives::*;
+use crate::view::{Style, View};
 use unicode_segmentation::UnicodeSegmentation;
-use unicode_width::{
-    UnicodeWidthStr,
-    UnicodeWidthChar,
-};
-use unicode_properties::{
-    UnicodeGeneralCategory, 
-    UnicodeEmoji, 
-    GeneralCategory, 
-    EmojiStatus,
-};
-use crossterm::{
-    QueueableCommand, 
-    cursor, 
-    style,
-};
-use std::{
-    collections::HashMap,
-    fmt::Debug,
-};
+use unicode_width::{UnicodeWidthStr, UnicodeWidthChar};
+use unicode_properties::{UnicodeGeneralCategory, UnicodeEmoji, GeneralCategory, EmojiStatus};
+use crossterm::{QueueableCommand, cursor, style};
+use std::collections::HashMap;
+use std::fmt::Debug;
 
 
 #[derive(Copy, Clone, Debug)]

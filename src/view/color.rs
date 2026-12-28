@@ -1,15 +1,7 @@
 // src/view/color.rs
 
 use crate::primitives::Rect;
-use crossterm::{
-    style::{
-        Color,
-        ContentStyle,
-        Attributes,
-        Attribute,
-        SetStyle,
-    },
-};
+use crossterm::style::{Color, ContentStyle, Attributes, Attribute, SetStyle};
 
 
 #[derive(Copy, Clone, Debug, Default)]

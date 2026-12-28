@@ -1,21 +1,9 @@
 // src/cursor.rs
 
-use crate::primitives::{
-    Rect, 
-    Pos, 
-    Dim,
-};
+use crate::primitives::{Rect, Pos, Dim};
 use unicode_segmentation::UnicodeSegmentation;
-use unicode_width::{
-    UnicodeWidthStr, 
-    UnicodeWidthChar,
-};
-use unicode_properties::{
-    UnicodeGeneralCategory, 
-    UnicodeEmoji, 
-    GeneralCategory, 
-    EmojiStatus,
-};
+use unicode_width::{UnicodeWidthStr, UnicodeWidthChar};
+use unicode_properties::{UnicodeGeneralCategory, UnicodeEmoji, GeneralCategory, EmojiStatus};
 
 
 #[derive(Clone, Copy, Debug, Default)]

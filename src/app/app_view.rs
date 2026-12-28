@@ -1,26 +1,8 @@
 // src/app/app_view.rs
 
-use crate::{
-    app::{
-        DialogBuilder,
-        GemText,
-        GopherText,
-    },
-    primitives::{
-        Rect,
-        CursorVec,
-    },
-    view::{
-        PageParams,
-        FrameParams,
-        Frame,
-        View,
-        fill,
-        resize_views,
-        Dialog,
-        Page,
-    },
-};
+use crate::primitives::{Rect, CursorVec};
+use crate::app::*;
+use crate::view::*;
 use url::Url;
 use std::collections::HashMap;
 

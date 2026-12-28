@@ -12,6 +12,7 @@ mod view;
 mod app;
 mod network;
 
+
 use crossterm::{QueueableCommand, terminal, event, cursor};
 use std::io::Write;
 

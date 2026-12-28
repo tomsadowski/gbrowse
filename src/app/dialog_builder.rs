@@ -1,16 +1,8 @@
 // src/app/dialog_builder.rs
 
-use crate::{
-    primitives::Rect,
-    config::UserConfig, 
-    view::{
-        View,
-        FrameParams,
-        PageParams,
-        Dialog,
-        DialogType,
-    },
-};
+use crate::primitives::Rect;
+use crate::config::UserConfig;
+use crate::view::*;
 
 
 pub struct DialogBuilder<'a> {

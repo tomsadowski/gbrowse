@@ -1,34 +1,11 @@
 // src/config/style.rs
 
-use crate::{
-    app::{
-        TabText,
-    },
-    network::{
-        GemTag,
-        GemText,
-    },
-    primitives::util,
-    config::{
-        UserAssign, 
-        UserTable,
-        AssignResult,
-        AssignErr,
-        ValueResult,
-        ValueErr,
-    },
-    view::{
-        MarginParams,
-        BorderParams,
-        TextParams,
-        FrameParams,
-        Style,
-    },
-};
-use toml::{
-    Value, 
-    map::Map,
-};
+use crate::app::TabText;
+use crate::primitives::util;
+use crate::network::{GemTag, GemText};
+use crate::config::*;
+use crate::view::*;
+use toml::{Value, map::Map};
 use crossterm::style::Color;
 
 

@@ -1,28 +1,10 @@
 // src/view/frame.rs
 
-use crate::{
-    primitives::{
-        Rect, 
-        Pos, 
-        util, 
-    },
-    view::{
-        Style, 
-        View,
-    },
-};
-use crossterm::{
-    QueueableCommand, 
-    cursor::{
-        self, 
-        MoveTo
-    }, 
-    style::{
-        Print, 
-        SetAttribute, 
-        Attribute
-    },
-};
+use crate::primitives::{Rect, Pos, util};
+use crate::view::{Style, View};
+use crossterm::QueueableCommand;
+use crossterm::cursor::{self, MoveTo};
+use crossterm::style::{Print, SetAttribute, Attribute};
 use std::collections::HashMap;
 use std::fmt::Debug;
 

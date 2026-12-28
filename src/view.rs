@@ -4,33 +4,14 @@ mod page;
 mod dialog;
 mod frame;
 mod color;
-
-use crate::primitives::{
-    Rect, 
-    PointMatrix,
-    PointView,
-};
 pub use color::Style;
-pub use frame::{
-    MarginParams,
-    BorderParams, 
-    FrameParams, 
-    Frame, 
-};
-pub use page::{
-    TextParams, 
-    PageParams, 
-    Page, 
-};
-pub use dialog::{
-    DialogType, 
-    Dialog,
-};
-use crossterm::{
-    QueueableCommand, 
-    cursor, 
-    style,
-};
+pub use frame::*;
+pub use page::*;
+pub use dialog::*;
+
+
+use crate::primitives::{Rect, PointMatrix, PointView};
+use crossterm::{QueueableCommand, cursor, style};
 
 
 pub trait View {

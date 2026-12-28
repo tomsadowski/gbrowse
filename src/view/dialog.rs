@@ -1,19 +1,8 @@
 // src/view/dialog.rs
 
-use crate::{
-    primitives::Rect,
-    config::{
-        UserConfig
-    }, 
-    view::{
-        resize_views, 
-        View, 
-        Page,
-        FrameParams,
-        Frame,
-        PageParams,
-    },
-};
+use crate::primitives::Rect;
+use crate::config::UserConfig;
+use crate::view::*;
 use std::fmt::Debug;
 use std::collections::HashMap;
 

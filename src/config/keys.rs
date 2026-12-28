@@ -1,18 +1,8 @@
 // src/config/keys.rs
 
-use crate::{
-    app::Action,
-    config::{
-        UserAssign,
-        AssignResult,
-        AssignErr,
-        ValueResult,
-        ValueErr,
-    },
-    view::{
-        DialogType,
-    },
-};
+use crate::app::Action;
+use crate::view::DialogType;
+use crate::config::*;
 use crossterm::event::KeyCode;
 
 
