@@ -3,12 +3,6 @@
 use crate::primitives::util;
 
 
-pub const GEMINI_MIME: &str = "text/gemini";
-
-pub fn parse_mimetype(text_str: &str) -> Option<&str> {
-    text_str.split(";").next()
-}
-
 #[derive(Debug, Clone)]
 pub enum Status {
     InputExpected,
@@ -130,7 +124,7 @@ impl GemText {
     }
 }
 
-pub fn parse_doc(text_str: &str) -> Vec<GemText> {
+pub fn parse_gemini_doc(text_str: &str) -> Vec<GemText> {
     let mut vec = vec![];
     let mut preformat = false;
     for line in text_str.lines() {

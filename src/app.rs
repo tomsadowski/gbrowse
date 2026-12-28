@@ -3,11 +3,7 @@
 mod action;
 mod dialog_builder;
 mod app_view;
-mod network;
-mod gemini;
-mod gopher;
 pub use crate::app::{
-    network::Request,
     action::Action,
     dialog_builder::DialogBuilder,
     app_view::{
@@ -15,20 +11,21 @@ pub use crate::app::{
         Tab, 
         TabText,
     },
-    gopher::{
+};
+use crate::{
+    protocol::{
+        Request,
         GopherTag,
         GopherText,
-    },
-    gemini::{
         GemTag, 
         GemText, 
+        parse_gemini_doc,
+        parse_gopher_doc,
         Status, 
         StatusText, 
         GEMINI_MIME, 
         parse_mimetype,
     },
-};
-use crate::{
     primitives::{
         Dim,
         Rect, 
@@ -218,7 +215,7 @@ impl App {
                             PageParams::new()
                                 .style(&self.config.style.general)
                                 .text_styles(
-                                    gemini::parse_doc(&content)
+                                    parse_gemini_doc(&content)
                                         .into_iter().map(TabText::Gemini).collect(),
                                     |g| self.config.style.get_tab_text_params(g),
                                 )

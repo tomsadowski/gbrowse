@@ -3,8 +3,10 @@
 use crate::{
     app::{
         TabText,
+    },
+    protocol::{
         GemTag,
-        GemText
+        GemText,
     },
     primitives::util,
     config::{

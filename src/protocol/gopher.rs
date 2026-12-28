@@ -72,7 +72,7 @@ impl GopherText {
     }
 }
 
-pub fn parse_gopher(s: &str) -> Result<Vec<GopherText>, String> {
+pub fn parse_gopher_doc(s: &str) -> Result<Vec<GopherText>, String> {
     let mut v = vec![];
     for l in s.lines() {
         v.push(GopherText::from_str(l)?);

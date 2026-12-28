@@ -10,11 +10,13 @@ mod config;
 mod primitives;
 mod view;
 mod app;
+mod protocol;
+
+use crossterm::{QueueableCommand, terminal, event, cursor};
+use std::io::Write;
 
 
 fn main() -> std::io::Result<()> {
-    use crossterm::{QueueableCommand, terminal, event, cursor};
-    use std::io::Write;
     let log_file = std::fs::OpenOptions::new()
         .create(true)
         .append(true)

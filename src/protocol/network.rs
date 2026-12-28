@@ -33,6 +33,10 @@ impl Request {
     }
 }
 
+pub fn parse_mimetype(text_str: &str) -> Option<&str> {
+    text_str.split(";").next()
+}
+
 // returns response and content
 pub fn get_data(url: &url::Url, timeout: u64) -> Result<(String, String), String> {
     let host = url.host_str().unwrap_or("");
