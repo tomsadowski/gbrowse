@@ -25,6 +25,8 @@ use crate::{
         StatusText, 
         GEMINI_MIME, 
         parse_mimetype,
+        get_gemini,
+        get_gopher,
     },
     primitives::{
         Dim,
@@ -189,7 +191,16 @@ impl App {
         self.view.dialog(DialogBuilder::from(&self.config).prompt(&prompt).select(options));
     }
 
-    fn join_gemdoc(&mut self, url: url::Url, response: String, content: String) {
+    fn join_gemdoc(&mut self, url: url::Url, mut response: Vec<u8>) {
+        // separate response from content
+        let clrf = b"\r\n";
+        let content: String = response
+            .windows(clrf.len())
+            .position(|window| window == clrf)
+            .map(|idx| response.split_off(idx + 2))
+            .map(|content| String::from_utf8_lossy(&content).into())
+            .unwrap_or("no content".into());
+        let response: String = String::from_utf8_lossy(&response).into();
         match StatusText::try_from(response.as_str()) {
             Ok(StatusText {tag, text}) => match tag {
                 Status::InputExpected | 
@@ -251,12 +262,12 @@ impl App {
             return false
         }
         self.view.flash = None;
-        match request.rx.recv() {
-            Err(e) => {
+        match (request.url.scheme(), request.rx.recv()) {
+            (_, Err(e)) => {
                 self.ack_dlg(&format!("{e}"));
                 self.view.reset_frame();
             }
-            Ok(Err(e)) => {
+            (_, Ok(Err(e))) => {
                 if 0 == self.view.tabs.data.len() {
                     self.edit_dlg(
                         Task::Init(self.config.init_url.clone()), 
@@ -268,10 +279,13 @@ impl App {
                 }
                 self.view.reset_frame();
             }
-            Ok(Ok((r, c))) => {
-                // assume only gemdoc is supported for now
+            ("gemini", Ok(Ok(data))) => {
                 let url = request.url.clone();
-                self.join_gemdoc(url, r, c);
+                self.join_gemdoc(url, data);
+            }
+            ("gopher", Ok(Ok(data))) => {
+            }
+            (_, _) => {
             }
         }
         self.request = None;
@@ -288,7 +302,15 @@ impl App {
                 self.ack_dlg(&format!("still processing request for {url}"));
             }
             (None, "gemini") => {
-                self.request = Some(Request::new(&url, self.config.timeout));
+                self.request = Some(Request::new(
+                    get_gemini, url.clone(), 1965, self.config.timeout
+                ));
+                self.flash(&format!("pending request: {url}"));
+            }
+            (None, "gopher") => {
+                self.request = Some(Request::new(
+                    get_gopher, url.clone(), 70, self.config.timeout
+                ));
                 self.flash(&format!("pending request: {url}"));
             }
             (None, scheme) => {

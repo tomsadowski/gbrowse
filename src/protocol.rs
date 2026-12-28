@@ -7,8 +7,9 @@ mod gopher;
 pub use crate::protocol::{
     network::{
         Request,
-        get_data,
         parse_mimetype,
+        get_gemini,
+        get_gopher,
     },
     gopher::{
         GopherTag,
