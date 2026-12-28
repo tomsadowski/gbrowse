@@ -1,7 +1,4 @@
-// src/app/gopher.rs
-
-use crate::primitives::util;
-
+// src/network/gopher.rs
 
 
 #[derive(Clone, PartialEq, Debug)]

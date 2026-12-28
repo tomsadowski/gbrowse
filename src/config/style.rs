@@ -4,7 +4,7 @@ use crate::{
     app::{
         TabText,
     },
-    protocol::{
+    network::{
         GemTag,
         GemText,
     },

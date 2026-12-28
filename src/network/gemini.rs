@@ -1,4 +1,4 @@
-// src/gemini.rs
+// src/network/gemini.rs
 
 use crate::primitives::util;
 

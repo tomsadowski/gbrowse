@@ -10,7 +10,7 @@ mod config;
 mod primitives;
 mod view;
 mod app;
-mod protocol;
+mod network;
 
 use crossterm::{QueueableCommand, terminal, event, cursor};
 use std::io::Write;

@@ -13,7 +13,7 @@ pub use crate::app::{
     },
 };
 use crate::{
-    protocol::{
+    network::{
         Request,
         GopherTag,
         GopherText,
